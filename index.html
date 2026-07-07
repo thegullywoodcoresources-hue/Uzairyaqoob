@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sir Uzair Yaqoob — O & A Level Accounts & Maths</title>
+<meta name="description" content="O Level, IGCSE & A Level Accounting and Mathematics with Sir Uzair Yaqoob. On-campus across Karachi and online worldwide.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,500;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0c1033;
+  --navy:#161b48;
+  --royal:#232a63;
+  --royal-lt:#39418c;
+  --gold:#e9a63c;
+  --flame:#f2801e;
+  --ember:#ffc35c;
+  --parchment:#f6f1e4;
+  --dim:#a9adcf;
+  --line:rgba(233,166,60,.22);
+  --mono:'IBM Plex Mono',monospace;
+  --sans:'IBM Plex Sans',sans-serif;
+  --disp:'Bricolage Grotesque',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:auto}
+body{
+  background:var(--ink);
+  color:var(--parchment);
+  font-family:var(--sans);
+  font-weight:300;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--gold);color:var(--ink)}
+
+/* ---------- canvas ---------- */
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+
+/* ---------- loader ---------- */
+#loader{position:fixed;inset:0;background:var(--ink);z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;transition:opacity .8s ease,visibility .8s}
+#loader.done{opacity:0;visibility:hidden}
+.torch-load{width:14px;height:44px;background:linear-gradient(180deg,var(--royal-lt),var(--navy));clip-path:polygon(15% 0,85% 0,65% 100%,35% 100%);position:relative}
+.torch-load::before{content:'';position:absolute;left:50%;top:-30px;transform:translateX(-50%);width:22px;height:30px;background:radial-gradient(ellipse at 50% 90%,var(--ember),var(--flame) 55%,transparent 75%);border-radius:50% 50% 45% 45%;animation:flick .35s infinite alternate ease-in-out;filter:blur(.4px)}
+@keyframes flick{from{transform:translateX(-50%) scale(1) rotate(-3deg)}to{transform:translateX(-50%) scale(1.15,1.28) rotate(3deg)}}
+#loader .ld-name{font-family:var(--mono);font-size:11px;letter-spacing:.42em;color:var(--gold);text-transform:uppercase}
+#loader .ld-bar{width:150px;height:1px;background:rgba(233,166,60,.15);overflow:hidden}
+#loader .ld-bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}
+
+/* ---------- nav ---------- */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:20px clamp(20px,5vw,60px);transition:background .4s,backdrop-filter .4s,padding .4s}
+nav.scrolled{background:rgba(12,16,51,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:13px clamp(20px,5vw,60px);border-bottom:1px solid rgba(233,166,60,.12)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand-mark{width:38px;height:38px;border-radius:50%;background:var(--parchment);display:flex;align-items:center;justify-content:center;position:relative;flex:none}
+.brand-mark svg{width:22px;height:22px}
+.brand-txt{line-height:1.05}
+.brand-txt b{display:block;font-family:var(--disp);font-weight:700;font-size:15px;letter-spacing:.04em;color:var(--parchment)}
+.brand-txt span{font-family:var(--mono);font-size:8.5px;letter-spacing:.3em;color:var(--gold);text-transform:uppercase}
+.nav-links{display:flex;gap:34px;align-items:center}
+.nav-links a{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);text-decoration:none;transition:color .3s}
+.nav-links a:hover,.nav-links a:focus-visible{color:var(--ember)}
+.nav-cta{border:1px solid var(--gold);color:var(--gold)!important;padding:9px 20px;border-radius:2px;transition:all .3s!important}
+.nav-cta:hover{background:var(--gold);color:var(--ink)!important}
+.burger{display:none;background:none;border:none;cursor:pointer;z-index:60;padding:6px}
+.burger span{display:block;width:24px;height:1.5px;background:var(--gold);margin:6px 0;transition:.35s}
+.burger.open span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+@media(max-width:860px){
+  .nav-links{position:fixed;inset:0;background:rgba(12,16,51,.97);backdrop-filter:blur(20px);flex-direction:column;justify-content:center;gap:34px;transform:translateY(-100%);transition:transform .5s cubic-bezier(.7,0,.3,1)}
+  .nav-links.open{transform:translateY(0)}
+  .nav-links a{font-size:14px}
+  .burger{display:block}
+}
+
+/* ---------- shared section shell ---------- */
+main{position:relative;z-index:2}
+section{position:relative;padding:0 clamp(20px,6vw,80px)}
+.shell{max-width:1180px;margin:0 auto;width:100%}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.4em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.eyebrow::before{content:'';width:34px;height:1px;background:var(--gold)}
+h1,h2,h3{font-family:var(--disp);font-weight:700}
+.h-xl{font-size:clamp(44px,8.2vw,108px);line-height:.97;letter-spacing:-.02em}
+.h-lg{font-size:clamp(32px,4.6vw,58px);line-height:1.04;letter-spacing:-.015em}
+.gold-grad{background:linear-gradient(100deg,var(--ember) 0%,var(--gold) 45%,var(--flame) 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.lede{font-size:clamp(15px,1.5vw,18px);line-height:1.75;color:var(--dim);max-width:560px}
+.reveal{opacity:0;transform:translateY(46px)}
+
+/* ---------- hero ---------- */
+#hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:110px;padding-bottom:70px}
+.hero-tag{font-family:var(--mono);font-size:clamp(10px,1.1vw,12px);letter-spacing:.5em;text-transform:uppercase;color:var(--gold);margin-bottom:26px;display:flex;align-items:center;gap:16px}
+.hero-tag::before,.hero-tag::after{content:'';height:1px;width:42px;background:linear-gradient(90deg,transparent,var(--gold))}
+.hero-tag::after{background:linear-gradient(90deg,var(--gold),transparent)}
+#hero .h-xl{max-width:13ch}
+#hero .h-xl .thin{font-weight:300;color:var(--dim)}
+.hero-sub{margin-top:30px;display:flex;flex-wrap:wrap;gap:14px 34px;align-items:center}
+.hero-sub .lede{max-width:480px}
+.hero-codes{display:flex;gap:10px;flex-wrap:wrap;margin-top:34px}
+.code-chip{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--ember);border:1px solid var(--line);padding:8px 15px;border-radius:2px;background:rgba(22,27,72,.5);backdrop-filter:blur(6px)}
+.hero-ctas{margin-top:44px;display:flex;gap:16px;flex-wrap:wrap}
+.btn{font-family:var(--mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;padding:16px 32px;border-radius:2px;transition:all .35s;display:inline-flex;align-items:center;gap:10px}
+.btn-gold{background:linear-gradient(100deg,var(--gold),var(--flame));color:var(--ink);font-weight:600;box-shadow:0 8px 34px rgba(242,128,30,.28)}
+.btn-gold:hover{transform:translateY(-3px);box-shadow:0 14px 44px rgba(242,128,30,.42)}
+.btn-ghost{border:1px solid rgba(246,241,228,.28);color:var(--parchment)}
+.btn-ghost:hover{border-color:var(--gold);color:var(--ember)}
+.scroll-cue{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;font-family:var(--mono);font-size:9px;letter-spacing:.4em;text-transform:uppercase;color:var(--dim)}
+.scroll-cue .wire{width:1px;height:52px;background:linear-gradient(180deg,var(--gold),transparent);position:relative;overflow:hidden}
+.scroll-cue .wire::after{content:'';position:absolute;top:-16px;left:0;width:1px;height:16px;background:var(--ember);animation:drip 1.8s infinite ease-in}
+@keyframes drip{to{top:60px}}
+
+/* ---------- ticker ---------- */
+.ticker{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:16px 0;background:rgba(12,16,51,.55);backdrop-filter:blur(6px)}
+.ticker-track{display:flex;gap:60px;width:max-content;animation:tick 30s linear infinite}
+.ticker-track span{font-family:var(--mono);font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--dim);white-space:nowrap;display:flex;align-items:center;gap:60px}
+.ticker-track b{color:var(--gold);font-weight:500}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* ---------- zone panels (scroll story) ---------- */
+.zone{min-height:150vh;display:flex;align-items:center}
+.zone-card{max-width:520px;padding:44px 42px;background:rgba(16,20,58,.66);border:1px solid var(--line);border-radius:4px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 30px 80px rgba(0,0,0,.4)}
+.zone-card .big-op{font-family:var(--mono);font-size:52px;color:var(--gold);line-height:1;margin-bottom:18px;font-weight:600}
+.zone-card h2{font-size:clamp(28px,3.6vw,42px);line-height:1.06;margin-bottom:18px}
+.zone-card p{color:var(--dim);line-height:1.75;font-size:15px}
+.zone-card .mono-note{margin-top:22px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--ember);border-left:2px solid var(--gold);padding-left:14px;line-height:1.9}
+.zone.right{justify-content:flex-end}
+@media(max-width:760px){.zone{min-height:130vh}.zone-card{padding:32px 26px}.zone.right{justify-content:flex-start}}
+
+/* ---------- courses ---------- */
+#courses{padding-top:14vh;padding-bottom:12vh}
+.course-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:64px}
+.course-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.course{background:var(--ink);padding:44px 36px;position:relative;overflow:hidden;transition:background .45s}
+.course::before{content:'';position:absolute;inset:0;background:radial-gradient(600px circle at var(--mx,50%) var(--my,50%),rgba(233,166,60,.09),transparent 45%);opacity:0;transition:opacity .4s}
+.course:hover::before{opacity:1}
+.course:hover{background:#0f1440}
+.course .lvl{font-family:var(--mono);font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);margin-bottom:26px;display:flex;justify-content:space-between}
+.course .lvl i{font-style:normal;color:var(--dim)}
+.course h3{font-size:26px;margin-bottom:8px}
+.course .sub-pair{font-family:var(--mono);font-size:12px;color:var(--ember);letter-spacing:.08em;margin-bottom:24px;display:block}
+.course ul{list-style:none;display:grid;gap:11px}
+.course li{font-size:13.5px;color:var(--dim);display:flex;gap:12px;line-height:1.55}
+.course li::before{content:'';width:14px;height:1px;background:var(--gold);flex:none;margin-top:10px}
+.course .co-foot{margin-top:30px;padding-top:22px;border-top:1px dashed rgba(233,166,60,.25);font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+
+/* ---------- method ledger ---------- */
+#method{padding-top:12vh;padding-bottom:12vh}
+.ledger{border:1px solid var(--line);background:rgba(16,20,58,.5);backdrop-filter:blur(10px);margin-top:56px}
+.ledger-head{display:grid;grid-template-columns:70px 1fr 1fr;font-family:var(--mono);font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);border-bottom:1px solid var(--line)}
+.ledger-head div{padding:16px 22px}
+.ledger-head div:nth-child(2){border-left:1px solid var(--line);border-right:1px solid var(--line)}
+.ledger-row{display:grid;grid-template-columns:70px 1fr 1fr;border-bottom:1px solid rgba(233,166,60,.1);transition:background .35s}
+.ledger-row:last-child{border-bottom:none}
+.ledger-row:hover{background:rgba(233,166,60,.05)}
+.ledger-row .no{padding:26px 22px;font-family:var(--mono);color:var(--gold);font-size:13px}
+.ledger-row .dr{padding:26px 22px;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+.ledger-row .cr{padding:26px 22px}
+.ledger-row h4{font-family:var(--disp);font-weight:700;font-size:17px;margin-bottom:7px;color:var(--parchment)}
+.ledger-row p{font-size:13px;color:var(--dim);line-height:1.65}
+.ledger-row .cr p{color:var(--ember);font-family:var(--mono);font-size:12px;line-height:1.8}
+@media(max-width:760px){
+  .ledger-head{grid-template-columns:50px 1fr}
+  .ledger-head div:nth-child(3){display:none}
+  .ledger-row{grid-template-columns:50px 1fr}
+  .ledger-row .cr{grid-column:2;border-left:1px solid var(--line);border-top:1px dashed rgba(233,166,60,.18)}
+  .ledger-row .no{padding:20px 14px}
+  .ledger-row .dr,.ledger-row .cr{padding:20px 18px;border-right:none}
+}
+
+/* ---------- stats strip ---------- */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:12vh}
+.stat{background:var(--ink);padding:44px 30px;text-align:center}
+.stat .num{font-family:var(--disp);font-weight:800;font-size:clamp(38px,4.6vw,56px);color:var(--gold)}
+.stat .num small{font-size:.5em;color:var(--flame)}
+.stat .lab{font-family:var(--mono);font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--dim);margin-top:10px}
+
+/* ---------- modes ---------- */
+#modes{padding-top:14vh;padding-bottom:6vh}
+.modes-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;margin-top:56px}
+.mode{border:1px solid var(--line);border-radius:4px;padding:40px 34px;background:linear-gradient(160deg,rgba(35,42,99,.45),rgba(12,16,51,.2));position:relative;overflow:hidden;transition:transform .45s,border-color .45s}
+.mode:hover{transform:translateY(-6px);border-color:rgba(233,166,60,.5)}
+.mode .glyph{font-family:var(--mono);font-size:26px;color:var(--gold);margin-bottom:22px}
+.mode h3{font-size:21px;margin-bottom:12px}
+.mode p{font-size:13.5px;color:var(--dim);line-height:1.7}
+.mode .tagline{margin-top:20px;font-family:var(--mono);font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--ember)}
+
+/* ---------- voices ---------- */
+#voices{padding-top:12vh;padding-bottom:12vh}
+.voice-wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;margin-top:56px}
+.voice{border-left:2px solid var(--gold);padding:6px 0 6px 26px}
+.voice q{font-family:var(--disp);font-weight:500;font-size:17.5px;line-height:1.5;color:var(--parchment);quotes:'\201C' '\201D'}
+.voice .who{margin-top:16px;font-family:var(--mono);font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+
+/* ---------- contact ---------- */
+#contact{padding-top:14vh;padding-bottom:10vh}
+.contact-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:70px;align-items:start;margin-top:56px}
+@media(max-width:900px){.contact-grid{grid-template-columns:1fr;gap:44px}}
+.campus{display:grid;grid-template-columns:1fr;gap:0;border:1px solid var(--line)}
+.camp{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 26px;border-bottom:1px solid rgba(233,166,60,.12);transition:background .3s}
+.camp:last-child{border-bottom:none}
+.camp:hover{background:rgba(233,166,60,.05)}
+.camp .cname{font-family:var(--disp);font-weight:700;font-size:17px}
+.camp .cname span{display:block;font-family:var(--mono);font-weight:400;font-size:9.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--dim);margin-top:5px}
+.camp a{font-family:var(--mono);font-size:13px;color:var(--ember);text-decoration:none;letter-spacing:.06em;white-space:nowrap}
+.camp a:hover{color:var(--gold)}
+.online-card{border:1px solid var(--line);padding:38px 34px;background:linear-gradient(150deg,rgba(35,42,99,.5),rgba(12,16,51,.3));border-radius:4px}
+.online-card h3{font-size:24px;margin-bottom:14px}
+.online-card p{color:var(--dim);font-size:14px;line-height:1.75;margin-bottom:26px}
+.social-row{display:flex;flex-wrap:wrap;gap:12px}
+.social-row a{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--parchment);text-decoration:none;border:1px solid rgba(246,241,228,.22);padding:11px 18px;border-radius:2px;transition:all .3s}
+.social-row a:hover{border-color:var(--gold);color:var(--ember);transform:translateY(-2px)}
+
+/* ---------- footer ---------- */
+footer{position:relative;z-index:2;border-top:1px solid var(--line);padding:40px clamp(20px,6vw,80px);display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;background:rgba(12,16,51,.8);backdrop-filter:blur(8px)}
+footer p{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+footer p b{color:var(--gold);font-weight:500}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}
+  .reveal{opacity:1!important;transform:none!important}
+}
+</style>
+</head>
+<body>
+
+<div id="loader" aria-hidden="true">
+  <div class="torch-load"></div>
+  <div class="ld-name">Uzair Yaqoob</div>
+  <div class="ld-bar"><i id="ldFill"></i></div>
+</div>
+
+<canvas id="gl"></canvas>
+
+<nav id="nav">
+  <a class="brand" href="#hero" aria-label="Uzair Yaqoob home">
+    <span class="brand-mark">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M12 2c-1.4 2-.4 3.4.6 4.4 1 1 1.6 2.2.4 3.8 2.8-.6 4-2.8 3-5-.6 1-1.4 1.2-1.8.8C13 5.6 14 3.6 12 2Z" fill="#f2801e"/><path d="M9.8 10.5h4.4L12 20l-2.2-9.5Z" fill="#232a63"/><rect x="7.5" y="9" width="9" height="2" rx=".4" fill="#232a63"/></svg>
+    </span>
+    <span class="brand-txt"><b>UZAIR YAQOOB</b><span>Accounts &amp; Maths</span></span>
+  </a>
+  <div class="nav-links" id="navLinks">
+    <a href="#method">Method</a>
+    <a href="#courses">Programmes</a>
+    <a href="#modes">Learn</a>
+    <a href="#voices">Students</a>
+    <a href="#contact" class="nav-cta">Enrol Now</a>
+  </div>
+  <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+
+<main>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="shell">
+      <div class="hero-tag reveal">O / A Level &nbsp;·&nbsp; CAIE &nbsp;·&nbsp; Karachi &amp; Online</div>
+      <h1 class="h-xl reveal">Where the <span class="gold-grad">books balance</span><br><span class="thin">and the numbers behave.</span></h1>
+      <div class="hero-sub reveal">
+        <p class="lede">Accounting and Mathematics for O Level, IGCSE and A Level — taught by <strong style="color:var(--parchment);font-weight:500">Sir Uzair Yaqoob</strong>, one teacher who carries both subjects from first principles to the final paper.</p>
+      </div>
+      <div class="hero-codes reveal">
+        <span class="code-chip">MATHS · 4024 / 0580 / 9709</span>
+        <span class="code-chip">ACCOUNTING · 7707 / 0452 / 9706</span>
+      </div>
+      <div class="hero-ctas reveal">
+        <a class="btn btn-gold" href="#contact">Reserve a Seat →</a>
+        <a class="btn btn-ghost" href="#courses">View Programmes</a>
+      </div>
+    </div>
+    <div class="scroll-cue"><span>Scroll the ledger</span><span class="wire"></span></div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track" id="tickerTrack">
+      <span>Debit&nbsp;=&nbsp;Credit <b>·</b> Assets&nbsp;=&nbsp;Liabilities&nbsp;+&nbsp;Equity <b>·</b> dy/dx&nbsp;at&nbsp;every&nbsp;doubt <b>·</b> Past&nbsp;papers,&nbsp;solved&nbsp;line&nbsp;by&nbsp;line <b>·</b> On&nbsp;campus&nbsp;&amp;&nbsp;online <b>·</b> Oct/Nov&nbsp;·&nbsp;May/June&nbsp;sessions <b>·</b></span>
+    </div>
+  </div>
+
+  <!-- ZONE 1 : MATHS -->
+  <section class="zone" id="z-maths">
+    <div class="zone-card reveal">
+      <div class="big-op">ƒ(x)</div>
+      <h2>Mathematics that <span class="gold-grad">draws itself</span> in your head.</h2>
+      <p>Every curve you see beside this card is built from a rule — and that's exactly how Sir Uzair teaches Maths. Not tricks to memorise, but the logic underneath: why the graph bends, why the identity holds, why the mark scheme rewards the working.</p>
+      <div class="mono-note">O LEVEL 4024 · IGCSE 0580 · A LEVEL 9709<br>Pure · Mechanics · Statistics</div>
+    </div>
+  </section>
+
+  <!-- ZONE 2 : ACCOUNTS -->
+  <section class="zone right" id="z-accounts">
+    <div class="zone-card reveal">
+      <div class="big-op">Dr | Cr</div>
+      <h2>The T-account, standing <span class="gold-grad">three storeys tall.</span></h2>
+      <p>Watch the ledger assemble beside you — entries flying to their side, debits meeting credits. Accounting is a system, and once the double-entry logic clicks, every question from control accounts to manufacturing becomes the same short story told again.</p>
+      <div class="mono-note">O LEVEL 7707 · IGCSE 0452 · A LEVEL 9706<br>Financial · Cost · Ratio Analysis</div>
+    </div>
+  </section>
+
+  <!-- ZONE 3 : BALANCE -->
+  <section class="zone" id="z-balance">
+    <div class="zone-card reveal">
+      <div class="big-op">=</div>
+      <h2>Two subjects. One discipline: <span class="gold-grad">balance.</span></h2>
+      <p>Maths gives you the precision; Accounts gives you the system. Students who take both with the same teacher stop switching mental gears — the working in one paper sharpens the working in the other. That is the quiet advantage of this classroom.</p>
+      <div class="mono-note">ONE TEACHER · TWO PAPERS · A/A* METHOD</div>
+    </div>
+  </section>
+
+  <!-- METHOD -->
+  <section id="method">
+    <div class="shell">
+      <div class="eyebrow reveal">The Method</div>
+      <h2 class="h-lg reveal">Taught like a ledger:<br><span class="gold-grad">every effort has its return.</span></h2>
+      <div class="ledger reveal">
+        <div class="ledger-head"><div>№</div><div>Debit — what you put in</div><div>Credit — what you take out</div></div>
+        <div class="ledger-row">
+          <div class="no">01</div>
+          <div class="dr"><h4>Concept-first lectures</h4><p>Each topic starts at zero. Definitions, logic, and the "why" before a single past-paper question appears.</p></div>
+          <div class="cr"><p>→ You can attempt unseen variations, not just familiar ones.</p></div>
+        </div>
+        <div class="ledger-row">
+          <div class="no">02</div>
+          <div class="dr"><h4>Past papers, solved live</h4><p>Full CAIE papers worked line by line in class — mark scheme open, examiner's language decoded.</p></div>
+          <div class="cr"><p>→ You write answers the way examiners award them.</p></div>
+        </div>
+        <div class="ledger-row">
+          <div class="no">03</div>
+          <div class="dr"><h4>Recorded lectures</h4><p>Complete topic-wise recordings for both subjects. Revise anytime, from anywhere, at your own pace.</p></div>
+          <div class="cr"><p>→ No missed class ever becomes a missed topic.</p></div>
+        </div>
+        <div class="ledger-row">
+          <div class="no">04</div>
+          <div class="dr"><h4>Personal guidance</h4><p>Doubt sessions, paper-checking, and a roadmap tuned to your target grade and your weak chapters.</p></div>
+          <div class="cr"><p>→ Balance carried forward: confidence on exam day.</p></div>
+        </div>
+      </div>
+      <div class="stats reveal">
+        <div class="stat"><div class="num" data-count="10" data-suffix="+">0</div><div class="lab">Years Teaching CAIE</div></div>
+        <div class="stat"><div class="num" data-count="4">0</div><div class="lab">Campuses in Karachi</div></div>
+        <div class="stat"><div class="num" data-count="1000" data-suffix="+">0</div><div class="lab">Students Taught</div></div>
+        <div class="stat"><div class="num" data-count="6">0</div><div class="lab">CAIE Syllabuses Covered</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COURSES -->
+  <section id="courses">
+    <div class="shell">
+      <div class="course-head">
+        <div>
+          <div class="eyebrow reveal">Programmes</div>
+          <h2 class="h-lg reveal">Pick your paper.<br><span class="gold-grad">The method travels with you.</span></h2>
+        </div>
+        <p class="lede reveal" style="max-width:360px">Every programme runs on-campus and online, with recorded lectures included for the full session.</p>
+      </div>
+      <div class="course-grid">
+        <article class="course reveal">
+          <div class="lvl">O Level <i>CAIE</i></div>
+          <h3>Foundations, built to last</h3>
+          <span class="sub-pair">Maths 4024 · Accounting 7707</span>
+          <ul>
+            <li>Full syllabus coverage with topic-wise recorded lectures</li>
+            <li>Double-entry drilled until it becomes instinct</li>
+            <li>Weekly past-paper practice with marked feedback</li>
+            <li>Exam-pattern orientation before every session</li>
+          </ul>
+          <div class="co-foot">Oct/Nov &amp; May/June intakes</div>
+        </article>
+        <article class="course reveal">
+          <div class="lvl">IGCSE <i>CAIE</i></div>
+          <h3>Global syllabus, same rigour</h3>
+          <span class="sub-pair">Maths 0580 · Accounting 0452</span>
+          <ul>
+            <li>Core and Extended pathways handled separately</li>
+            <li>Structured question technique for maximum marks</li>
+            <li>Paper-solving strategy sessions each term</li>
+            <li>Progress tracked chapter by chapter</li>
+          </ul>
+          <div class="co-foot">Oct/Nov &amp; May/June intakes</div>
+        </article>
+        <article class="course reveal">
+          <div class="lvl">A Level <i>CAIE — AS &amp; A2</i></div>
+          <h3>Where grades meet careers</h3>
+          <span class="sub-pair">Maths 9709 · Accounting 9706</span>
+          <ul>
+            <li>Pure Maths, Mechanics &amp; Statistics — complete</li>
+            <li>Financial &amp; cost accounting to full A2 depth</li>
+            <li>MCQ intensives and structured-paper bootcamps</li>
+            <li>University-ready analytical foundations</li>
+          </ul>
+          <div class="co-foot">AS &amp; A2 · both sessions</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODES -->
+  <section id="modes">
+    <div class="shell">
+      <div class="eyebrow reveal">Ways to Learn</div>
+      <h2 class="h-lg reveal">Your classroom, <span class="gold-grad">your terms.</span></h2>
+      <div class="modes-grid">
+        <div class="mode reveal">
+          <div class="glyph">[◉]</div>
+          <h3>On-Campus Classes</h3>
+          <p>Live classes across four Karachi campuses — Bahadurabad, Gulshan, Johar and North — with the energy of a full room and a whiteboard that never stops.</p>
+          <div class="tagline">Four campuses · Limited seats</div>
+        </div>
+        <div class="mode reveal">
+          <div class="glyph">⟨/⟩</div>
+          <h3>Live Online Classes</h3>
+          <p>The same lectures, streamed live for students anywhere in Pakistan or abroad. Ask doubts in real time; nothing about the class is diluted.</p>
+          <div class="tagline">Worldwide · May/June &amp; Oct/Nov</div>
+        </div>
+        <div class="mode reveal">
+          <div class="glyph">▶▶</div>
+          <h3>Recorded Lectures</h3>
+          <p>Complete, topic-wise recorded courses for late starters and revision season. Full syllabus coverage, past papers solved, study anytime.</p>
+          <div class="tagline">Study anytime · No travel</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VOICES -->
+  <section id="voices">
+    <div class="shell">
+      <div class="eyebrow reveal">Student Voices</div>
+      <h2 class="h-lg reveal">The results column <span class="gold-grad">speaks first.</span></h2>
+      <div class="voice-wrap">
+        <div class="voice reveal">
+          <q>Accounts finally made sense as a system, not a list of formats. I walked into the paper knowing where every figure belonged.</q>
+          <div class="who">A Level Accounting · 9706</div>
+        </div>
+        <div class="voice reveal">
+          <q>Sir's paper-solving sessions changed how I write Maths. Same knowledge, ten more marks — just from method and presentation.</q>
+          <div class="who">O Level Mathematics · 4024</div>
+        </div>
+        <div class="voice reveal">
+          <q>I joined weak, from a recorded-lecture batch, and still ended ahead of my school class. The recordings are the full classroom, not a summary.</q>
+          <div class="who">IGCSE · 0580 / 0452</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="shell">
+      <div class="eyebrow reveal">Admissions Open</div>
+      <h2 class="h-lg reveal">Reserve your seat.<br><span class="gold-grad">Early birds sit closer.</span></h2>
+      <div class="contact-grid">
+        <div class="reveal">
+          <div class="campus">
+            <div class="camp"><div class="cname">Bahadurabad<span>Flagship Campus</span></div><a href="tel:+923362774360">0336-2774360</a></div>
+            <div class="camp"><div class="cname">Gulshan<span>Campus</span></div><a href="tel:+923373549171">0337-3549171</a></div>
+            <div class="camp"><div class="cname">Johar<span>Campus</span></div><a href="tel:+923373549170">0337-3549170</a></div>
+            <div class="camp"><div class="cname">North<span>Campus</span></div><a href="tel:+923373549172">0337-3549172</a></div>
+          </div>
+        </div>
+        <div class="online-card reveal">
+          <h3>Online &amp; on YouTube</h3>
+          <p>Free live MCQ sessions, theory marathons and full-length paper solutions on the official channel — plus online admissions for the May/June and Oct/Nov sessions.</p>
+          <div class="social-row">
+            <a href="https://www.youtube.com/@uzairyaqoob" target="_blank" rel="noopener">▶ YouTube</a>
+            <a href="https://www.instagram.com/uzairyaqoob_official" target="_blank" rel="noopener">◉ Instagram</a>
+            <a href="tel:+923463325043">✆ 0346-3325043</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p><b>Sir Uzair Yaqoob</b> — O/A Level Accounts &amp; Maths · Karachi</p>
+  <p>Dr = Cr · Always in balance · © 2026</p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+'use strict';
+gsap.registerPlugin(ScrollTrigger);
+
+const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const isMobile = window.innerWidth < 760;
+
+/* ============ THREE SETUP ============ */
+const canvas = document.getElementById('gl');
+const renderer = new THREE.WebGLRenderer({canvas, antialias:!isMobile, alpha:true});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, isMobile?1.5:2));
+renderer.setSize(window.innerWidth, window.innerHeight);
+
+const scene = new THREE.Scene();
+scene.fog = new THREE.FogExp2(0x0c1033, 0.016);
+
+const camera = new THREE.PerspectiveCamera(52, window.innerWidth/window.innerHeight, .1, 400);
+camera.position.set(0, 0.4, 11);
+
+/* lights */
+scene.add(new THREE.AmbientLight(0x39418c, .55));
+const key = new THREE.DirectionalLight(0xf6f1e4, .5); key.position.set(6,10,8); scene.add(key);
+const flameLight = new THREE.PointLight(0xf2801e, 2.2, 40, 2); flameLight.position.set(0, 2.6, 0); scene.add(flameLight);
+const goldLight = new THREE.PointLight(0xe9a63c, 1.4, 60, 2); scene.add(goldLight);
+
+/* materials */
+const GOLD = new THREE.MeshStandardMaterial({color:0xe9a63c, metalness:.85, roughness:.28, emissive:0x6b3f08, emissiveIntensity:.35});
+const NAVY = new THREE.MeshStandardMaterial({color:0x232a63, metalness:.35, roughness:.5});
+const CREAM = new THREE.MeshStandardMaterial({color:0xf6f1e4, metalness:.1, roughness:.7});
+const WIRE_GOLD = new THREE.MeshBasicMaterial({color:0xe9a63c, wireframe:true, transparent:true, opacity:.55});
+const WIRE_BLUE = new THREE.MeshBasicMaterial({color:0x6a74d8, wireframe:true, transparent:true, opacity:.4});
+
+/* ---------- texture helpers ---------- */
+function canvasTex(draw, w, h){
+  const c = document.createElement('canvas'); c.width=w||128; c.height=h||128;
+  draw(c.getContext('2d'), c.width, c.height);
+  const t = new THREE.CanvasTexture(c); t.needsUpdate = true; return t;
+}
+const glowTex = canvasTex((g,w,h)=>{
+  const r = g.createRadialGradient(w/2,h/2,0,w/2,h/2,w/2);
+  r.addColorStop(0,'rgba(255,225,160,1)'); r.addColorStop(.35,'rgba(242,150,50,.85)');
+  r.addColorStop(.7,'rgba(233,120,25,.25)'); r.addColorStop(1,'rgba(233,120,25,0)');
+  g.fillStyle=r; g.fillRect(0,0,w,h);
+});
+function textTex(str, color, font){
+  return canvasTex((g,w,h)=>{
+    g.clearRect(0,0,w,h);
+    let size = 96;
+    const fam = (font||'600 96px "IBM Plex Mono", monospace').replace(/\d+px/, size+'px');
+    g.font = fam;
+    /* shrink to fit width */
+    while(g.measureText(str).width > w-30 && size > 20){
+      size -= 4;
+      g.font = fam.replace(/\d+px/, size+'px');
+    }
+    g.textAlign='center'; g.textBaseline='middle';
+    g.shadowColor = color; g.shadowBlur = 18;
+    g.fillStyle = color; g.fillText(str, w/2, h/2);
+  }, 256, 256);
+}
+
+/* =================================================================
+   ZONE 0 — THE TORCH (hero)  z ≈ 0
+================================================================= */
+const torchGroup = new THREE.Group();
+scene.add(torchGroup);
+
+/* handle: tapered cone like the logo */
+const handle = new THREE.Mesh(new THREE.CylinderGeometry(.09,.5,3.1,24), NAVY);
+handle.position.y = -.4;
+torchGroup.add(handle);
+/* gold bands */
+[[-0.05,.52],[.55,.44]].forEach(b=>{
+  const band = new THREE.Mesh(new THREE.CylinderGeometry(b[1],b[1],.14,24), GOLD);
+  band.position.y = b[0]+.6; torchGroup.add(band);
+});
+/* bowl */
+const bowl = new THREE.Mesh(new THREE.CylinderGeometry(.62,.34,.5,24,1,true), GOLD);
+bowl.position.y = 1.42; torchGroup.add(bowl);
+/* emblem ring around torch (like logo circle) */
+const ring = new THREE.Mesh(new THREE.TorusGeometry(2.6,.035,12,90), GOLD.clone());
+ring.material.emissiveIntensity=.6;
+torchGroup.add(ring);
+const ring2 = new THREE.Mesh(new THREE.TorusGeometry(2.85,.012,8,90), WIRE_GOLD.clone());
+ring2.material.wireframe=false; ring2.material.opacity=.4;
+torchGroup.add(ring2);
+
+/* flame particles */
+const FLAME_N = isMobile? 260 : 520;
+const fGeo = new THREE.BufferGeometry();
+const fPos = new Float32Array(FLAME_N*3);
+const fSeed = new Float32Array(FLAME_N*2);
+for(let i=0;i<FLAME_N;i++){
+  fSeed[i*2] = Math.random();
+  fSeed[i*2+1] = Math.random()*Math.PI*2;
+  fPos[i*3]=0; fPos[i*3+1]=1.6; fPos[i*3+2]=0;
+}
+fGeo.setAttribute('position', new THREE.BufferAttribute(fPos,3));
+const flame = new THREE.Points(fGeo, new THREE.PointsMaterial({
+  size:.42, map:glowTex, transparent:true, depthWrite:false,
+  blending:THREE.AdditiveBlending, color:0xffb04a
+}));
+torchGroup.add(flame);
+
+/* embers drifting around hero */
+const EMB_N = isMobile? 90:180;
+const eGeo = new THREE.BufferGeometry();
+const ePos = new Float32Array(EMB_N*3);
+for(let i=0;i<EMB_N;i++){
+  ePos[i*3]=(Math.random()-.5)*26;
+  ePos[i*3+1]=(Math.random()-.5)*16;
+  ePos[i*3+2]=(Math.random()-.5)*18-2;
+}
+eGeo.setAttribute('position', new THREE.BufferAttribute(ePos,3));
+const embers = new THREE.Points(eGeo, new THREE.PointsMaterial({
+  size:.14, map:glowTex, transparent:true, opacity:.7, depthWrite:false,
+  blending:THREE.AdditiveBlending, color:0xe9a63c
+}));
+scene.add(embers);
+
+torchGroup.position.set(isMobile?0:3.4, isMobile?1.6:-.2, 0);
+torchGroup.scale.setScalar(isMobile?.62:1);
+
+/* =================================================================
+   ZONE 1 — MATHS WORLD  z ≈ -55
+================================================================= */
+const mathsGroup = new THREE.Group();
+mathsGroup.position.set(0,0,-55);
+scene.add(mathsGroup);
+
+/* self-drawing curve: y = damped sine, as glowing tube */
+const curvePts = [];
+for(let i=0;i<=160;i++){
+  const x = -9 + (i/160)*18;
+  const y = Math.sin(x*0.9)*Math.exp(-Math.abs(x)*0.09)*2.6;
+  curvePts.push(new THREE.Vector3(x, y, Math.sin(x*.35)*1.2));
+}
+const curve = new THREE.CatmullRomCurve3(curvePts);
+const tubeGeo = new THREE.TubeGeometry(curve, 300, .055, 10, false);
+const tube = new THREE.Mesh(tubeGeo, new THREE.MeshBasicMaterial({color:0xffc35c}));
+tubeGeo.setDrawRange(0,0);
+const TUBE_MAX = tubeGeo.index.count;
+mathsGroup.add(tube);
+/* soft glow copy */
+const tubeGlow = new THREE.Mesh(new THREE.TubeGeometry(curve,300,.14,8,false),
+  new THREE.MeshBasicMaterial({color:0xf2801e, transparent:true, opacity:.18, blending:THREE.AdditiveBlending, depthWrite:false}));
+tubeGlow.geometry.setDrawRange(0,0);
+mathsGroup.add(tubeGlow);
+
+/* axis grid plane */
+const grid = new THREE.GridHelper(26, 26, 0x39418c, 0x232a63);
+grid.rotation.x = Math.PI/2;
+grid.position.z = -3.5;
+grid.material.transparent = true; grid.material.opacity = .28;
+mathsGroup.add(grid);
+
+/* wireframe solids */
+const ico = new THREE.Mesh(new THREE.IcosahedronGeometry(1.5,0), WIRE_GOLD);
+ico.position.set(-6.5, 3.2, 2);
+mathsGroup.add(ico);
+const knot = new THREE.Mesh(new THREE.TorusKnotGeometry(.95,.26,90,12), WIRE_BLUE);
+knot.position.set(6.8, -2.6, 2.5);
+mathsGroup.add(knot);
+const octa = new THREE.Mesh(new THREE.OctahedronGeometry(1,0), GOLD);
+octa.position.set(5.9, 3.4, -1);
+mathsGroup.add(octa);
+
+/* floating maths symbols as sprites */
+const mathSyms = ['π','∑','√','∫','dy/dx','x²','θ','∞','sinθ','≠'];
+const mathSprites = [];
+mathSyms.forEach((s,i)=>{
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({
+    map:textTex(s, i%2? '#e9a63c':'#8f9af0', '600 90px "IBM Plex Mono", monospace'),
+    transparent:true, opacity:.9, depthWrite:false
+  }));
+  const a = (i/mathSyms.length)*Math.PI*2;
+  sp.position.set(Math.cos(a)*7.6, Math.sin(a*1.7)*3.6, (Math.random()-.5)*6);
+  sp.scale.setScalar(1.5 + Math.random()*.9);
+  sp.userData = {a, r: 7 + Math.random()*2, sp: .1+Math.random()*.15, yo: sp.position.y};
+  mathsGroup.add(sp); mathSprites.push(sp);
+});
+
+/* =================================================================
+   ZONE 2 — THE GRAND T-ACCOUNT  z ≈ -112   (signature)
+================================================================= */
+const acctGroup = new THREE.Group();
+acctGroup.position.set(isMobile?0:-2.2, 0, -112);
+scene.add(acctGroup);
+
+/* T structure */
+const tTop = new THREE.Mesh(new THREE.BoxGeometry(9.4,.22,.5), GOLD);
+tTop.position.y = 3.1;
+const tStem = new THREE.Mesh(new THREE.BoxGeometry(.22,6.6,.5), GOLD);
+tStem.position.y = -.25;
+acctGroup.add(tTop, tStem);
+/* header labels */
+const drSpr = new THREE.Sprite(new THREE.SpriteMaterial({map:textTex('Dr','#ffc35c','800 110px "Bricolage Grotesque", sans-serif'), transparent:true, depthWrite:false}));
+drSpr.position.set(-3.4, 4.1, 0); drSpr.scale.setScalar(1.9);
+const crSpr = new THREE.Sprite(new THREE.SpriteMaterial({map:textTex('Cr','#ffc35c','800 110px "Bricolage Grotesque", sans-serif'), transparent:true, depthWrite:false}));
+crSpr.position.set(3.4, 4.1, 0); crSpr.scale.setScalar(1.9);
+acctGroup.add(drSpr, crSpr);
+
+/* ledger entry bars that fly in */
+const entries = [];
+const entryMat = new THREE.MeshStandardMaterial({color:0x39418c, metalness:.4, roughness:.4, emissive:0x2b3379, emissiveIntensity:.5});
+for(let i=0;i<5;i++){
+  const L = new THREE.Mesh(new THREE.BoxGeometry(2.6+Math.random()*1.1,.34,.34), entryMat.clone());
+  L.position.set(-2.6, 2.15 - i*1.06, 0);
+  L.userData.home = L.position.clone();
+  const R = new THREE.Mesh(new THREE.BoxGeometry(2.4+Math.random()*1.3,.34,.34), entryMat.clone());
+  R.position.set(2.6, 2.15 - i*1.06, 0);
+  R.userData.home = R.position.clone();
+  acctGroup.add(L,R); entries.push(L,R);
+}
+/* balancing total bar */
+const totalBar = new THREE.Mesh(new THREE.BoxGeometry(9.4,.3,.55), new THREE.MeshStandardMaterial({color:0xe9a63c, metalness:.9, roughness:.2, emissive:0xf2801e, emissiveIntensity:.8}));
+totalBar.position.y = -3.85;
+acctGroup.add(totalBar);
+
+/* gold coins orbiting the account */
+const coinGeo = new THREE.CylinderGeometry(.5,.5,.09,28);
+const coins = [];
+const COIN_N = isMobile? 8:14;
+for(let i=0;i<COIN_N;i++){
+  const c = new THREE.Mesh(coinGeo, GOLD);
+  const a = (i/COIN_N)*Math.PI*2;
+  c.userData = {a, r: 6.4+Math.random()*2.4, h:(Math.random()-.5)*5, sp:.15+Math.random()*.2, tilt:Math.random()*Math.PI};
+  c.rotation.x = Math.PI/2 + .3;
+  acctGroup.add(c); coins.push(c);
+}
+/* currency sprite */
+const rupee = new THREE.Sprite(new THREE.SpriteMaterial({map:textTex('₨','#e9a63c','600 100px "IBM Plex Sans", sans-serif'), transparent:true, opacity:.85, depthWrite:false}));
+rupee.position.set(6.6, 3.6, -2); rupee.scale.setScalar(1.7);
+acctGroup.add(rupee);
+
+/* =================================================================
+   ZONE 3 — BALANCE BEAM  z ≈ -168
+================================================================= */
+const balGroup = new THREE.Group();
+balGroup.position.set(isMobile?0:2.6, -.4, -168);
+scene.add(balGroup);
+
+const pillar = new THREE.Mesh(new THREE.CylinderGeometry(.14,.3,4.6,20), NAVY);
+pillar.position.y = -1.2;
+balGroup.add(pillar);
+const beam = new THREE.Group();
+beam.position.y = 1.2;
+const beamBar = new THREE.Mesh(new THREE.BoxGeometry(7.4,.16,.3), GOLD);
+beam.add(beamBar);
+/* two coin stacks hanging as pans */
+function pan(x){
+  const g = new THREE.Group(); g.position.x = x;
+  const wire = new THREE.Mesh(new THREE.CylinderGeometry(.02,.02,1.5,8), GOLD);
+  wire.position.y = -.75; g.add(wire);
+  const dish = new THREE.Mesh(new THREE.CylinderGeometry(1.05,.85,.22,26), NAVY);
+  dish.position.y = -1.55; g.add(dish);
+  for(let i=0;i<4;i++){
+    const c = new THREE.Mesh(coinGeo, GOLD);
+    c.scale.setScalar(.85);
+    c.position.y = -1.36 + i*.1;
+    c.rotation.y = Math.random();
+    g.add(c);
+  }
+  return g;
+}
+const panL = pan(-3.3), panR = pan(3.3);
+beam.add(panL, panR);
+balGroup.add(beam);
+const eqSpr = new THREE.Sprite(new THREE.SpriteMaterial({map:textTex('A = L + E','#ffc35c','600 72px "IBM Plex Mono", monospace'), transparent:true, depthWrite:false}));
+eqSpr.position.set(0, 3.4, 0); eqSpr.scale.set(5,5,1);
+balGroup.add(eqSpr);
+const halo = new THREE.Mesh(new THREE.TorusGeometry(4.4,.02,10,90), new THREE.MeshBasicMaterial({color:0xe9a63c, transparent:true, opacity:.5}));
+balGroup.add(halo);
+
+/* =================================================================
+   DIGIT RAIN — everywhere, subtle
+================================================================= */
+const digiGroup = new THREE.Group(); scene.add(digiGroup);
+const DIGI_N = isMobile? 60:130;
+const digiTexs = ['0','1','2','4','7','9','+','−','%','='].map(d=>textTex(d,'rgba(143,154,240,.9)','500 80px "IBM Plex Mono", monospace'));
+const digits = [];
+for(let i=0;i<DIGI_N;i++){
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({map:digiTexs[i%digiTexs.length], transparent:true, opacity:.14+Math.random()*.2, depthWrite:false}));
+  sp.position.set((Math.random()-.5)*34,(Math.random()-.5)*22, -Math.random()*185);
+  sp.scale.setScalar(.5+Math.random()*.7);
+  sp.userData.v = .004+Math.random()*.01;
+  digiGroup.add(sp); digits.push(sp);
+}
+
+/* =================================================================
+   RENDER LOOP
+================================================================= */
+const clock = new THREE.Clock();
+let scrollP = 0; // 0..1 global
+let mouseX = 0, mouseY = 0;
+window.addEventListener('pointermove', e=>{
+  mouseX = (e.clientX/window.innerWidth - .5);
+  mouseY = (e.clientY/window.innerHeight - .5);
+},{passive:true});
+
+function animate(){
+  requestAnimationFrame(animate);
+  const t = clock.getElapsedTime();
+
+  /* flame */
+  const pos = flame.geometry.attributes.position.array;
+  for(let i=0;i<FLAME_N;i++){
+    let life = (t*(.6+fSeed[i*2]*.9) + fSeed[i*2]) % 1;
+    const ang = fSeed[i*2+1] + t*1.4;
+    const spread = (1-life)*.34*Math.sin(life*9+fSeed[i*2]*7)*.5 + .12*(1-life);
+    pos[i*3]   = Math.cos(ang)*spread*(1+life*.4) + Math.sin(t*3+fSeed[i*2]*10)*.05*life;
+    pos[i*3+1] = 1.55 + life*2.5;
+    pos[i*3+2] = Math.sin(ang)*spread*(1+life*.4);
+  }
+  flame.geometry.attributes.position.needsUpdate = true;
+  flameLight.intensity = 1.9 + Math.sin(t*9)*.35 + Math.sin(t*23)*.18;
+  flameLight.position.copy(torchGroup.position).y += 2.4;
+
+  /* embers */
+  const ep = embers.geometry.attributes.position.array;
+  for(let i=0;i<EMB_N;i++){
+    ep[i*3+1] += .006 + Math.sin(t+i)*.001;
+    ep[i*3]   += Math.sin(t*.5+i)*.002;
+    if(ep[i*3+1] > 9) ep[i*3+1] = -9;
+  }
+  embers.geometry.attributes.position.needsUpdate = true;
+
+  /* hero torch idle */
+  torchGroup.rotation.y = Math.sin(t*.3)*.12 + mouseX*.25;
+  ring.rotation.z = t*.12; ring2.rotation.z = -t*.08;
+  ring.rotation.x = Math.sin(t*.2)*.15;
+
+  /* maths idles */
+  ico.rotation.x = t*.25; ico.rotation.y = t*.32;
+  knot.rotation.x = -t*.2; knot.rotation.y = t*.27;
+  octa.rotation.y = t*.5; octa.position.y = 3.4 + Math.sin(t*1.2)*.3;
+  mathSprites.forEach(sp=>{
+    sp.userData.a += sp.userData.sp*.008;
+    sp.position.x = Math.cos(sp.userData.a)*sp.userData.r;
+    sp.position.y = sp.userData.yo + Math.sin(t*.7+sp.userData.a*3)*.5;
+  });
+
+  /* account idles */
+  coins.forEach(c=>{
+    c.userData.a += c.userData.sp*.01;
+    c.position.set(Math.cos(c.userData.a)*c.userData.r, c.userData.h + Math.sin(t+c.userData.a)*.4, Math.sin(c.userData.a)*c.userData.r*.5 - 1);
+    c.rotation.z = t*c.userData.sp*2 + c.userData.tilt;
+  });
+  acctGroup.rotation.y = Math.sin(t*.18)*.06 + mouseX*.12;
+
+  /* balance beam sway → settles as you scroll through its zone */
+  const balZone = THREE.MathUtils.clamp((scrollP - .62)/.16, 0, 1);
+  beam.rotation.z = Math.sin(t*1.1)*.14*(1-balZone);
+  halo.rotation.z = t*.15;
+  halo.scale.setScalar(1 + Math.sin(t*1.4)*.02);
+
+  /* digits drift */
+  digits.forEach(d=>{ d.position.y -= d.userData.v; if(d.position.y<-12) d.position.y=12; });
+
+  /* camera micro parallax */
+  camera.position.x += ((mouseX*1.1) - camera.position.x + camX)*.04;
+  camera.position.y += ((-mouseY*.7 + .4) - camera.position.y + camY)*.04;
+
+  goldLight.position.set(camera.position.x, camera.position.y+2, camera.position.z-8);
+  renderer.render(scene, camera);
+}
+let camX = 0, camY = 0;
+
+/* =================================================================
+   SCROLL CHOREOGRAPHY
+================================================================= */
+if(!prefersReduced){
+  /* master camera dolly */
+  gsap.to(camera.position, {
+    z: -178,
+    ease:'none',
+    scrollTrigger:{trigger:'main', start:'top top', end:'bottom bottom', scrub:1.1,
+      onUpdate:s=>{ scrollP = s.progress; }
+    }
+  });
+  /* lateral sway per zone (via camX offset target) */
+  const sway = {v:0};
+  gsap.to(sway, {v:1, ease:'none', scrollTrigger:{trigger:'main', start:'top top', end:'bottom bottom', scrub:1,
+    onUpdate:s=>{
+      const p = s.progress;
+      camX = Math.sin(p*Math.PI*3.2)*2.1 * (isMobile?.4:1);
+      camY = Math.sin(p*Math.PI*2.1)*.8;
+    }}});
+
+  /* tube draws through maths zone */
+  gsap.to({p:0},{p:1, ease:'none',
+    scrollTrigger:{trigger:'#z-maths', start:'top bottom', end:'bottom top', scrub:.8,
+      onUpdate:s=>{
+        const n = Math.floor(TUBE_MAX * s.progress);
+        tube.geometry.setDrawRange(0,n);
+        tubeGlow.geometry.setDrawRange(0,n);
+      }}});
+
+  /* T-account entries assemble */
+  entries.forEach((m,i)=>{
+    m.position.x += (i%2? 18:-18);
+    m.position.z -= 6;
+    m.rotation.z = (Math.random()-.5)*2;
+    gsap.to(m.position, {x:m.userData.home.x, z:0, ease:'power2.out',
+      scrollTrigger:{trigger:'#z-accounts', start:'top 85%', end:'center center', scrub:1}});
+    gsap.to(m.rotation, {z:0, ease:'power2.out',
+      scrollTrigger:{trigger:'#z-accounts', start:'top 85%', end:'center center', scrub:1}});
+  });
+  gsap.from(totalBar.scale, {x:0, ease:'power3.out',
+    scrollTrigger:{trigger:'#z-accounts', start:'center 70%', end:'bottom 60%', scrub:1}});
+  gsap.from([drSpr.material,crSpr.material], {opacity:0,
+    scrollTrigger:{trigger:'#z-accounts', start:'top 80%', end:'top 40%', scrub:1}});
+
+  /* torch rotation on early scroll */
+  gsap.to(torchGroup.rotation, {y:Math.PI*1.6, ease:'none',
+    scrollTrigger:{trigger:'#hero', start:'top top', end:'bottom top', scrub:1}});
+  gsap.to(torchGroup.position, {y:'+=3.5', ease:'none',
+    scrollTrigger:{trigger:'#hero', start:'top top', end:'bottom top', scrub:1}});
+} else {
+  tube.geometry.setDrawRange(0, TUBE_MAX);
+  tubeGlow.geometry.setDrawRange(0, TUBE_MAX);
+  scrollP = 0;
+}
+
+/* DOM reveals */
+gsap.utils.toArray('.reveal').forEach(el=>{
+  gsap.to(el, {opacity:1, y:0, duration:1.1, ease:'power3.out',
+    scrollTrigger:{trigger:el, start:'top 88%'}});
+});
+
+/* counters */
+gsap.utils.toArray('.stat .num').forEach(el=>{
+  const target = +el.dataset.count, suf = el.dataset.suffix||'';
+  ScrollTrigger.create({trigger:el, start:'top 90%', once:true, onEnter:()=>{
+    gsap.to({v:0},{v:target, duration:1.8, ease:'power2.out',
+      onUpdate:function(){ el.innerHTML = Math.round(this.targets()[0].v).toLocaleString() + (suf? '<small>'+suf+'</small>':''); }});
+  }});
+});
+
+/* course card spotlight follows cursor */
+document.querySelectorAll('.course').forEach(c=>{
+  c.addEventListener('pointermove', e=>{
+    const r = c.getBoundingClientRect();
+    c.style.setProperty('--mx', (e.clientX-r.left)+'px');
+    c.style.setProperty('--my', (e.clientY-r.top)+'px');
+  });
+});
+
+/* nav behavior */
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', ()=>{ nav.classList.toggle('scrolled', window.scrollY>40); },{passive:true});
+const burger = document.getElementById('burger'), links = document.getElementById('navLinks');
+burger.addEventListener('click', ()=>{ burger.classList.toggle('open'); links.classList.toggle('open'); });
+links.querySelectorAll('a').forEach(a=>a.addEventListener('click', ()=>{ burger.classList.remove('open'); links.classList.remove('open'); }));
+
+/* ticker duplicate */
+const tt = document.getElementById('tickerTrack');
+tt.innerHTML += tt.innerHTML;
+
+/* resize */
+window.addEventListener('resize', ()=>{
+  camera.aspect = window.innerWidth/window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
+
+/* loader */
+let fake = 0;
+const fill = document.getElementById('ldFill');
+const iv = setInterval(()=>{ fake = Math.min(100, fake + 8 + Math.random()*14); fill.style.width = fake+'%';
+  if(fake>=100){ clearInterval(iv);
+    document.getElementById('loader').classList.add('done');
+    if(!prefersReduced){
+      gsap.from(camera.position, {z:16, duration:1.8, ease:'power3.out'});
+    }
+  }
+},120);
+
+animate();
+})();
+</script>
+</body>
+</html>
